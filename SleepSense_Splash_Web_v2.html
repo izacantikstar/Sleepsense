@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#140d35">
+<title>SleepSense — Melatonin & Sleep Checker</title>
+<style>
+
+/* ===== COLORFUL PASTEL THEME ===== */
+
+:root {
+  --navy: #31205f;
+  --blue: #5865f2;
+  --purple: #a855f7;
+  --pink: #f05aa6;
+  --ink: #292344;
+  --muted: #77718f;
+  --line: #e8ddfb;
+}
+
+/* BACKGROUND */
+body {
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(255,125,190,.38), transparent 30%),
+    radial-gradient(ellipse at 92% 10%, rgba(88,190,255,.38), transparent 28%),
+    radial-gradient(ellipse at 80% 88%, rgba(181,129,255,.34), transparent 32%),
+    linear-gradient(135deg,#999ec4,#12273f,#a768b0);
+  color: var(--ink);
+}
+
+/* PANEL UTAMA */
+.panel {
+  background: linear-gradient(145deg,#ffffff,#faf6ff);
+  border: 1px solid #d9c9f5;
+  box-shadow: 0 12px 30px rgba(102,75,165,.12);
+}
+
+/* JUDUL */
+h1, .panel-title, .content-section h2, .kkm {
+  color: #39266f;
+}
+
+/* LOGO */
+.logo {
+  background: linear-gradient(135deg,#ff6cab,#8b5cf6,#36b8e8);
+}
+
+/* EMPAT SHAPE INDIKATOR */
+.heart {
+  background: linear-gradient(145deg,#ffd6e8,#ffabc9);
+  border: 1px solid #ffb6d2;
+}
+
+.pupil {
+  background: linear-gradient(145deg,#e7d8ff,#c9b5ff);
+  border: 1px solid #d3c0ff;
+}
+
+.breath {
+  background: linear-gradient(145deg,#c9f7ef,#8fe7dc);
+  border: 1px solid #a5eadf;
+}
+
+.muscle {
+  background: linear-gradient(145deg,#ffe5b8,#ffc5a4);
+  border: 1px solid #ffd0ae;
+}
+
+.indicator {
+  box-shadow: 0 5px 12px rgba(80,60,130,.10);
+}
+
+/* TIME INDICATORS */
+.time-card {
+  background: linear-gradient(155deg,#f0eaff,#e5f5ff,#fff0f7);
+  border: 1px solid #ded0fa;
+}
+
+.time-card h3 {
+  color: #59408d;
+}
+
+.time-value {
+  color: #6255df;
+}
+
+input[type=range].vertical {
+  accent-color: #a855f7;
+}
+
+/* KUALITAS TIDUR */
+.result-pill {
+  background: linear-gradient(135deg,#dceaff,#d9e5ff);
+  border: 1px solid #c8d9ff;
+}
+
+.result-pill.fatigue {
+  background: linear-gradient(135deg,#ffe0ef,#ffd8d5);
+  border: 1px solid #ffc9dc;
+}
+
+.result-number {
+  color: #4e61df;
+}
+
+.fatigue .result-number {
+  color: #e34d91;
+}
+
+/* PANEL MELATONIN */
+.melatonin-panel {
+  background: linear-gradient(125deg,#5146d8,#8b45d6,#e45eaa);
+  box-shadow: 0 14px 28px rgba(119,67,190,.24);
+}
+
+/* TOMBOL PERSENTASE */
+.level-btn {
+  background: rgba(255,255,255,.18);
+  border-color: rgba(255,255,255,.55);
+  transition: .2s;
+}
+
+.level-btn:hover {
+  transform: translateY(-2px);
+  background: rgba(255,255,255,.3);
+}
+
+/* =================================
+   SLEEPSENSE - FULL ANIMATION SYSTEM
+================================= */
+
+/* ANIMASI DASAR */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 5px #ffffff55; }
+  50% { box-shadow: 0 0 18px #ffffffaa; }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 5px #a78bfa55; }
+  50% { box-shadow: 0 0 16px #a78bfa; }
+}
+
+@keyframes pop {
+  0% { transform: scale(.85); opacity: .5; }
+  65% { transform: scale(1.08); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes shine {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+@keyframes rotateLogo {
+  0%, 90%, 100% { transform: rotate(0); }
+  95% { transform: rotate(15deg); }
+}
+
+@keyframes twinkle {
+  from { opacity: .5; transform: scale(.85); }
+  to { opacity: 1; transform: scale(1.15); }
+}
+
+/* 1. HEADER & LOGO */
+header {
+  animation: fadeUp .8s ease both;
+}
+
+.logo {
+  animation: rotateLogo 8s ease-in-out infinite;
+  transition: .3s;
+}
+
+.logo:hover {
+  transform: scale(1.15) rotate(15deg);
+}
+
+/* 2. BODY INDICATORS */
+.left-column > .panel:nth-child(1) {
+  animation: fadeUp .7s ease both;
+}
+
+.indicator {
+  transition: transform .3s, box-shadow .3s;
+  animation: float 4s ease-in-out infinite;
+}
+
+.indicator:nth-child(2) {
+  animation-delay: .5s;
+}
+
+.indicator:nth-child(3) {
+  animation-delay: 1s;
+}
+
+.indicator:nth-child(4) {
+  animation-delay: 1.5s;
+}
+
+.indicator:hover {
+  transform: translateY(-8px) scale(1.04);
+  box-shadow: 0 10px 22px #8b5cf644;
+}
+
+/* 3. TIME INDICATORS */
+.left-column > .panel:nth-child(2) {
+  animation: fadeUp .9s ease both;
+  animation-delay: .15s;
+}
+
+.time-card {
+  transition: .3s;
+}
+
+.time-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px #8b5cf633;
+}
+
+input[type=range].vertical {
+  transition: filter .3s;
+}
+
+input[type=range].vertical:hover {
+  filter: drop-shadow(0 0 7px #a855f7);
+}
+
+/* 4. SLEEP CONDITION */
+.left-column > .panel:nth-child(3) {
+  animation: fadeUp 1s ease both;
+  animation-delay: .3s;
+}
+
+.result-pill {
+  transition: transform .3s;
+}
+
+.result-pill:hover {
+  transform: scale(1.04);
+}
+
+.result-number.animate-number {
+  animation: pop .4s ease;
+}
+
+/* 5. KKM */
+.kkm {
+  animation: fadeUp 1s ease both;
+  animation-delay: .4s;
+}
+
+/* 6. MELATONIN PANEL */
+.melatonin-panel {
+  animation: fadeUp .8s ease both;
+  background-size: 200% 200%;
+  animation-name: fadeUp, shine;
+  animation-duration: .8s, 7s;
+  animation-delay: 0s, .8s;
+  animation-iteration-count: 1, infinite;
+}
+
+.melatonin-marker {
+  animation: pulse 2s infinite;
+  transition: left .5s ease;
+}
+
+.melatonin-fill {
+  transition: width .5s ease;
+}
+
+.level-btn {
+  transition: all .25s ease;
+}
+
+.level-btn:hover {
+  transform: translateY(-4px);
+}
+
+.level-btn.active {
+  animation: pop .3s ease;
+}
+
+/* 7. EFFECTS & TIPS */
+.effects-tips {
+  animation: fadeUp 1s ease both;
+  animation-delay: .35s;
+}
+
+.effects-list li,
+.tips-list li {
+  animation: fadeUp .5s ease both;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.effects-list li:hover,
+.tips-list li:hover {
+  transform: translateX(5px);
+  box-shadow: 0 5px 15px #8b5cf633;
+}
+
+.effects-list li:nth-child(1),
+.tips-list li:nth-child(1) {
+  animation-delay: .1s;
+}
+
+.effects-list li:nth-child(2),
+.tips-list li:nth-child(2) {
+  animation-delay: .2s;
+}
+
+.effects-list li:nth-child(3),
+.tips-list li:nth-child(3) {
+  animation-delay: .3s;
+}
+
+/* CHECKLIST */
+.tips-list input {
+  cursor: pointer;
+  accent-color: #a855f7;
+  transition: transform .2s;
+}
+
+.tips-list input:checked {
+  transform: scale(1.2);
+}
+
+/* 8. SLEEP INSIGHT */
+.insight-card {
+  animation: fadeUp .8s ease both;
+  background-size: 200% 200%;
+  transition: transform .3s;
+}
+
+.insight-card:hover {
+  transform: translateY(-4px);
+}
+
+.insight-star {
+  display: inline-block;
+  animation: twinkle 1.5s ease-in-out infinite alternate;
+}
+
+/* AKSESIBILITAS */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+.level-btn.active {
+  background: white;
+  color: #7042c5;
+}
+
+/* GARIS MELATONIN */
+.melatonin-fill {
+  background: linear-gradient(90deg,#ffe36e,#ffb84d,#ff8fc4);
+}
+
+.melatonin-marker {
+  background: #ffe36e;
+}
+
+/* EFEK DAN TIPS */
+.effects-list li::marker {
+  color: #a855f7;
+}
+
+.tips-list li::marker {
+  color: #13b8a6;
+}
+
+.section-divider {
+  background: linear-gradient(90deg,#e5d5ff,#ffcde5,#c9f4ee);
+}
+
+footer {
+  color: #77718f;
+}
+
+/* ===== ANIMASI EFFECTS & TIPS ===== */
+
+.effects-list {
+  list-style: none;
+  padding: 0 !important;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 9px;
+}
+
+.effects-list li {
+  background: linear-gradient(110deg, #fce4f0, #eee5ff);
+  border: 1px solid #ead5ff;
+  border-radius: 13px;
+  padding: 12px 14px;
+  line-height: 1.5;
+  animation: fadeUp .45s ease both;
+  transition: .25s;
+}
+
+.effects-list li:hover {
+  transform: translateX(5px);
+  box-shadow: 0 5px 14px #a78bfa30;
+}
+
+.effects-list li::before {
+  content: "✨";
+  margin-right: 8px;
+}
+
+/* TIPS CHECKLIST */
+
+.tips-list {
+  list-style: none;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.tips-list li {
+  background: linear-gradient(110deg, #e0f8f3, #e5efff);
+  border: 1px solid #c8ece8;
+  border-radius: 13px;
+  padding: 11px 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.5;
+  animation: fadeUp .5s ease both;
+}
+
+.tips-list input {
+  accent-color: #8b5cf6;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  cursor: pointer;
+}
+
+.tips-list li.done {
+  opacity: .6;
+  text-decoration: line-through;
+}
+
+/* SLEEP INSIGHT */
+
+.insight-card {
+  background: linear-gradient(120deg, #fff0c9, #ffe0ef, #e8ddff);
+  border: 1px solid #f3d5e7;
+  border-radius: 17px;
+  padding: 15px;
+  margin-top: 15px;
+  animation: fadeUp .6s ease;
+}
+
+.insight-title {
+  color: #7042a5;
+  font-size: 14px;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.insight-text {
+  color: #514568;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ANIMASI */
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.effects-list li:nth-child(2),
+.tips-list li:nth-child(2) {
+  animation-delay: .1s;
+}
+
+.effects-list li:nth-child(3),
+.tips-list li:nth-child(3) {
+  animation-delay: .2s;
+}
+
+/* BINTANG BERKEDIP */
+
+.insight-star {
+  display: inline-block;
+  animation: sparkle 1.8s infinite alternate;
+}
+
+@keyframes sparkle {
+  from { opacity: .45; transform: scale(.85); }
+  to { opacity: 1; transform: scale(1.15); }
+}
+
+*{box-sizing:border-box}
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 10% 10%, #ffd6e8, transparent 35%),
+    radial-gradient(circle at 90% 15%, #c9e8ff, transparent 35%),
+    linear-gradient(135deg, #fff0f6, #edf2ff, #f3eaff);
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
+}
+.page{max-width:1400px;margin:0 auto;padding:26px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:16px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;color:white;font-size:25px}
+h1{font-size:27px;margin:0;color:var(--navy)}
+.subtitle{margin:4px 0 0;color:var(--muted);font-size:13px}
+.tag{background:#e0eaff;color:#1d4ed8;padding:9px 13px;border-radius:30px;font-size:12px;font-weight:700}
+.dashboard{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:20px;align-items:stretch}
+.left-column,.right-column{display:flex;flex-direction:column;gap:18px;min-width:0}
+.panel{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:0 9px 25px rgba(30,64,175,.07)}
+.panel-title{font-size:17px;font-weight:800;color:var(--navy);margin:0 0 14px}
+.small-note{font-size:11px;color:var(--muted);margin:8px 0 0;line-height:1.45}
+/* Empat indikator dalam SATU wadah: dua persegi di kiri, dua persegi panjang bertumpuk di kanan */
+.body-grid{display:grid;grid-template-columns:1fr 1fr 1.18fr;grid-template-rows:1fr 1fr;gap:10px;align-items:stretch}
+.indicator{border-radius:15px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:10px;min-width:0}
+.indicator.square{grid-row:span 2;aspect-ratio:1/1;align-self:center}
+.indicator.square.first{grid-column:1;grid-row:1}
+.indicator.square.second{grid-column:2;grid-row:1}
+.indicator.rect{grid-column:3;min-height:68px}
+.indicator.rect.top{grid-row:1}
+.indicator.rect.bottom{grid-row:2}
+.indicator .emoji{font-size:23px;margin-bottom:5px}
+.indicator .name{font-size:12px;font-weight:700}
+.indicator .value{font-size:18px;font-weight:800;margin-top:5px;color:var(--navy)}
+.heart{background:#dceaff}.pupil{background:#e9ddff}.breath{background:#d8f7f4}.muscle{background:#ffe2ed}
+.time-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.time-card{background:#f7f9ff;border:1px solid var(--line);border-radius:17px;padding:13px;display:flex;flex-direction:column;align-items:center;min-height:250px}
+.time-card h3{font-size:13px;margin:0 0 7px;color:var(--navy);text-align:center}
+.time-value{font-size:20px;font-weight:800;color:var(--blue);margin-bottom:8px}
+.vertical-control{height:150px;width:100%;display:flex;align-items:center;justify-content:center}
+input[type=range].vertical{appearance:slider-vertical;-webkit-appearance:slider-vertical;writing-mode:vertical-lr;direction:rtl;width:28px;height:145px;accent-color:var(--purple);cursor:pointer}
+.time-scale{font-size:10px;color:var(--muted);margin-top:4px}
+.results{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.result-pill{border-radius:16px;padding:13px 16px;background:#e4efff}
+.result-pill.fatigue{background:#ffe8f0}
+.result-label{font-size:12px;font-weight:700;color:#334155}
+.result-number{font-size:25px;font-weight:900;color:var(--blue);margin-top:5px}
+.fatigue .result-number{color:#db2777}
+.kkm{font-size:15px;font-weight:800;color:var(--navy);padding:0 4px;margin-top:-4px}
+.melatonin-panel{padding:21px;background:linear-gradient(135deg,#1d4ed8,#6d4bd8);color:#fff;border:0;min-height:245px}
+.melatonin-panel {
+  padding:21px;
+  background:linear-gradient(135deg,#1d4ed8,#6d4bd8);
+  color:#fff;
+  border:0;
+  min-height:245px;
+}
+.melatonin-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.level-big{font-size:36px;font-weight:900}
+.level-caption{font-size:12px;opacity:.88}
+.level-options{display:flex;justify-content:space-between;gap:8px;margin:15px 0 8px}
+.level-btn{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.13);color:white;border-radius:12px;padding:9px 10px;font-weight:800;cursor:pointer;flex:1}
+.level-btn.active{background:#fff;color:#4338ca;box-shadow:0 4px 12px #17255444}
+.melatonin-track{height:8px;background:#ffffff55;border-radius:20px;position:relative;margin:17px 8px 12px}
+.melatonin-fill{height:100%;width:20%;background:#facc15;border-radius:20px}
+.melatonin-marker{position:absolute;top:50%;left:20%;width:21px;height:21px;border:4px solid #fff;background:#facc15;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 2px 8px #17255455}
+.level-description{font-size:13px;line-height:1.5;margin:12px 0 0;color:#f1f5ff}
+.effects-tips{display:flex;flex-direction:column;gap:16px;flex:1}
+.content-section h2{font-size:16px;color:var(--navy);margin:0 0 10px}
+.content-section ul{margin:0;padding-left:20px;line-height:1.65;font-size:13px}
+.content-section li{padding-left:3px;margin:3px 0}
+.effects-list li::marker{color:var(--purple)}
+.tips-list li::marker{color:#0d9488}
+.section-divider{height:1px;background:var(--line);margin:2px 0}
+footer{text-align:center;color:var(--muted);font-size:11px;margin:18px 0 4px}
+@media(max-width:850px){.dashboard{grid-template-columns:1fr}.page{padding:16px}.right-column{order:2}}
+@media(max-width:480px){header{align-items:flex-start;flex-direction:column}.tag{align-self:flex-start}.body-grid{grid-template-columns:1fr 1fr 1.08fr;gap:6px}.indicator{padding:7px}.indicator .name{font-size:10px}.indicator .value{font-size:15px}.indicator .emoji{font-size:19px}.time-grid{gap:8px}.time-card{padding:10px 6px}.level-btn{padding:8px 3px;font-size:12px}.results{gap:8px}}
+
+/* ===== VIBRANT COLOR THEME ===== */
+
+/* BACKGROUND UTAMA */
+body {
+  background:
+    radial-gradient(circle at 5% 10%, #ff80b5 0%, transparent 30%),
+    radial-gradient(circle at 95% 5%, #65c7ff 0%, transparent 30%),
+    radial-gradient(circle at 80% 90%, #c084fc 0%, transparent 35%),
+    linear-gradient(135deg, #ffe0f0, #d9eaff, #ead7ff) !important;
+}
+
+/* KOTAK PANEL */
+.panel {
+  background: linear-gradient(145deg, #ffffff, #fff0fa) !important;
+  border: 2px solid #e8c5ff !important;
+  box-shadow: 0 10px 28px rgba(157, 78, 221, .18) !important;
+}
+
+/* EMPAT KOTAK INDIKATOR */
+.heart {
+  background: linear-gradient(135deg, #ff8fab, #ff4d8d) !important;
+}
+
+.pupil {
+  background: linear-gradient(135deg, #c084fc, #8b5cf6) !important;
+}
+
+.breath {
+  background: linear-gradient(135deg, #5eead4, #06b6d4) !important;
+}
+
+.muscle {
+  background: linear-gradient(135deg, #ffd166, #ff914d) !important;
+}
+
+/* WARNA TEKS INDIKATOR */
+.indicator .name,
+.indicator .value {
+  color: #30204f !important;
+}
+
+/* TIME INDICATORS */
+.time-card {
+  background: linear-gradient(145deg, #e0c3fc, #8ec5fc) !important;
+  border: 2px solid #c4a5ff !important;
+}
+
+.time-value {
+  color: #6938c5 !important;
+}
+
+/* SLEEP CONDITION */
+.result-pill {
+  background: linear-gradient(135deg, #83c5ff, #b8a1ff) !important;
+}
+
+.result-pill.fatigue {
+  background: linear-gradient(135deg, #ffb3c6, #ff8fab) !important;
+}
+
+/* MELATONIN */
+.melatonin-panel {
+  background: linear-gradient(125deg, #4338ca, #9333ea, #ec4899) !important;
+}
+
+/* EFFECTS & TIPS */
+.effects-list li {
+  background: linear-gradient(110deg, #ffd6e8, #e3c5ff) !important;
+  border-color: #d8a5ff !important;
+}
+
+.tips-list li {
+  background: linear-gradient(110deg, #a7f3d0, #a5d8ff) !important;
+  border-color: #72d9d0 !important;
+}
+
+/* JUDUL */
+.panel-title,
+.content-section h2 {
+  color: #6335b5 !important;
+}
+
+/* HOVER */
+.indicator:hover,
+.time-card:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 10px 25px rgba(124, 58, 237, .25);
+}
+
+
+/* ===== SPLASH SCREEN (digabung) ===== */
+#splash{
+  --bg1:#3b2a85;--bg2:#140d35;--ink:#f3efff;--sub:#b8b2e6;--star:#e6e0ff;
+  --g1:#6d6cf0;--g2:#a24df0;--glow:rgba(150,105,250,.5);
+  position:fixed;inset:0;z-index:9999;overflow:hidden;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);
+  background:radial-gradient(120% 90% at 50% 38%,var(--bg1),var(--bg2));
+  font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;color:var(--ink);
+  transition:opacity .9s ease,transform 1.1s cubic-bezier(.4,0,.2,1),filter .9s ease,visibility 0s linear .9s;
+}
+#splash.sp-out{opacity:0;transform:scale(1.08);filter:blur(8px);visibility:hidden;pointer-events:none}
+#splash .sp-hint{position:absolute;left:0;right:0;bottom:calc(22px + env(safe-area-inset-bottom,0px));text-align:center;
+  font-size:12px;color:var(--sub);opacity:0;animation:sp-hint 1s ease 3.2s forwards}
+@keyframes sp-hint{to{opacity:.7}}
+body.waiting{overflow:hidden}
+body.waiting .page *,body.waiting .page *::before{animation-play-state:paused!important}
+html{scroll-behavior:smooth;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-reduced-motion: reduce){#splash{transition-duration:.01s}}
+
+.sp-sky{position:absolute;inset:0;pointer-events:none}
+.sp-star{position:absolute;background:var(--star);opacity:0}
+.sp-star.sp-dot{border-radius:50%}
+.sp-star.sp-spark{clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.sp-play .sp-star{animation:sp-starIn 1.1s cubic-bezier(.2,.8,.2,1) var(--d) both,sp-twinkle 2.8s ease-in-out calc(var(--d) + 1.2s) infinite alternate}
+@keyframes sp-starIn{
+  from{opacity:0;transform:translate(var(--dx),var(--dy)) scale(0) rotate(-180deg)}
+  to{opacity:var(--o);transform:none}}
+@keyframes sp-twinkle{from{opacity:var(--o)}to{opacity:calc(var(--o) * .25)}}
+
+.sp-stage{position:relative;display:flex;flex-direction:column;align-items:center;gap:36px;width:100%}
+.sp-brand{display:flex;align-items:center;gap:16px}
+.sp-mark{position:relative;width:76px;height:76px;flex:none}
+.sp-glow{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;border-radius:50%;
+  background:radial-gradient(circle,var(--glow),transparent 68%);opacity:0;z-index:0}
+.sp-mark::before,.sp-mark::after{content:"";position:absolute;inset:0;border-radius:20px;border:2px solid var(--g2);opacity:0;z-index:0}
+.sp-logo{position:relative;z-index:1;width:76px;height:76px;border-radius:20px;
+  background:linear-gradient(135deg,var(--g1),var(--g2));
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 26px rgba(120,80,240,.28);opacity:0}
+.sp-moon{width:40px;height:40px;opacity:0}
+.sp-moon svg{width:100%;height:100%;display:block}
+.sp-text h1{margin:0;font-size:34px;font-weight:700;color:var(--ink);letter-spacing:-.3px;line-height:1.1;display:flex}
+.sp-text p{margin:4px 0 0;font-size:14px;color:var(--sub);display:flex;gap:.3em;flex-wrap:wrap}
+.sp-ch,.sp-wd{display:inline-block;opacity:0}
+/* Kilau: sapuan cahaya diagonal (translasi) melintasi sp-kotak */
+.sp-logo{overflow:hidden}
+.sp-logo::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);opacity:0;transform:translateX(-160%) skewX(-18deg)}
+.sp-play .sp-logo::after{animation:sp-kilau .9s ease-in-out 2.2s both}
+@keyframes sp-kilau{from{opacity:1;transform:translateX(-160%) skewX(-18deg)}to{opacity:1;transform:translateX(330%) skewX(-18deg)}}
+/* Percikan mengorbit: rotasi + dilatasi lalu menghilang */
+.sp-orbit{position:absolute;inset:-22px;z-index:2;opacity:0;pointer-events:none}
+.sp-orbit i{position:absolute;width:9px;height:9px;background:var(--star);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.sp-orbit i:nth-child(1){left:50%;top:-4px;margin-left:-4px}
+.sp-orbit i:nth-child(2){left:4%;bottom:10%}
+.sp-orbit i:nth-child(3){right:4%;bottom:10%}
+.sp-play .sp-orbit{animation:sp-orbit 2s cubic-bezier(.3,.6,.3,1) 1.9s both}
+@keyframes sp-orbit{from{opacity:0;transform:rotate(-200deg) scale(.5)}25%,75%{opacity:1}to{opacity:0;transform:rotate(160deg) scale(1.25)}}
+/* Bintang jatuh: translasi diagonal */
+.sp-shoot{position:absolute;height:2px;width:90px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--star));opacity:0}
+.sp-play .sp-shoot{animation:sp-meteor 1.1s ease-in var(--d) both}
+@keyframes sp-meteor{from{opacity:0;transform:rotate(25deg) translateX(-140px) scaleX(.2)}20%{opacity:1}to{opacity:0;transform:rotate(25deg) translateX(260px) scaleX(1)}}
+
+/* Cahaya: dilatasi dari titik nol */
+.sp-play .sp-glow{animation:sp-glow 1.6s ease-out .1s both}
+@keyframes sp-glow{from{opacity:0;transform:scale(0)}to{opacity:1;transform:scale(1)}}
+/* Kotak: translasi dari kiri bawah + rotasi + dilatasi, mendarat dengan memantul */
+.sp-play .sp-logo{animation:sp-kotak 1.2s cubic-bezier(.3,1.3,.5,1) .3s both}
+@keyframes sp-kotak{
+  from{opacity:1;transform:translate(-55vw,45vh) rotate(-200deg) scale(.2)}
+  to{opacity:1;transform:none}}
+/* Gelombang: dilatasi keluar dari sp-kotak */
+.sp-play .sp-mark::before{animation:sp-ripple 1.4s ease-out 1.35s both}
+.sp-play .sp-mark::after{animation:sp-ripple 1.4s ease-out 1.65s both}
+@keyframes sp-ripple{from{opacity:.55;transform:scale(1)}to{opacity:0;transform:scale(2.6)}}
+/* Bulan: dilatasi + rotasi, lalu refleksi */
+.sp-play .sp-moon{animation:sp-bulanMasuk 1.1s cubic-bezier(.2,.9,.3,1.2) 1.4s both,sp-bulanCermin 1s ease-in-out 2.7s}
+@keyframes sp-bulanMasuk{
+  from{opacity:1;transform:scale(0) rotate(-360deg)}
+  to{opacity:1;transform:none}}
+@keyframes sp-bulanCermin{0%,100%{transform:scaleX(1)}50%{transform:scaleX(-1)}}
+/* Huruf judul: tiap sp-huruf datang dengan translasi, rotasi, dan refleksi berbeda */
+.sp-play .sp-ch{animation:sp-huruf .8s cubic-bezier(.2,.9,.3,1.1) var(--d) both}
+@keyframes sp-huruf{
+  from{opacity:0;transform:translate(var(--tx),var(--ty)) rotate(var(--r)) scale(var(--sx),var(--sy))}
+  to{opacity:1;transform:none}}
+/* Kata subjudul: arah dan transformasi berbeda tiap sp-kata */
+.sp-play .sp-wd{animation:sp-kata .8s cubic-bezier(.2,.9,.3,1.1) var(--d) both}
+@keyframes sp-kata{
+  from{opacity:0;transform:translate(var(--tx),var(--ty)) rotate(var(--r)) scale(var(--sx),var(--sy))}
+  to{opacity:1;transform:none}}
+
+@media (prefers-reduced-motion: reduce){
+  .sp-play *,.sp-play ::before,.sp-play ::after{animation-duration:.01s!important;animation-delay:0s!important;animation-iteration-count:1!important}
+}
+
+
+/* ===== BACKGROUND HALAMAN = BACKGROUND SPLASHSCREEN ===== */
+body{
+  background:#140d35 !important;           /* warna cadangan */
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 38%,#3b2a85,#140d35);
+}
+/* teks yang langsung di atas background dibuat terang biar kebaca */
+header h1{color:#f3efff !important}
+header .subtitle{color:#b8b2e6 !important}
+footer{color:#b8b2e6 !important}
+
+
+/* ===== BINTANG & METEOR DI LATAR HALAMAN (looping) ===== */
+#bg-sky{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.bg-star{position:absolute;background:#e6e0ff;opacity:var(--o);animation:bg-twinkle var(--t) ease-in-out var(--d) infinite alternate}
+.bg-star.bg-dot{border-radius:50%}
+.bg-star.bg-spark{clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+@keyframes bg-twinkle{from{opacity:var(--o)}to{opacity:calc(var(--o) * .2)}}
+.bg-shoot{position:absolute;height:2px;width:90px;border-radius:2px;background:linear-gradient(90deg,transparent,#e6e0ff);opacity:0;animation:bg-meteor var(--t) ease-in var(--d) infinite}
+@keyframes bg-meteor{
+  0%{opacity:0;transform:rotate(25deg) translateX(-140px) scaleX(.2)}
+  2%{opacity:1}
+  12%,100%{opacity:0;transform:rotate(25deg) translateX(320px) scaleX(1)}
+}
+@media (prefers-reduced-motion: reduce){.bg-star,.bg-shoot{animation:none}.bg-shoot{display:none}}
+
+</style>
+</head>
+<body class="waiting">
+<div id="splash" role="dialog" aria-label="Memuat SleepSense">
+  <div class="sp-sky" id="sp-sky" aria-hidden="true"></div>
+  <div class="sp-stage" id="sp-stage">
+    <div class="sp-brand">
+      <div class="sp-mark">
+        <div class="sp-glow"></div>
+        <div class="sp-orbit" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="sp-logo" role="img" aria-label="Logo SleepSense">
+          <div class="sp-moon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="sp-text">
+        <h1 id="sp-title" aria-label="SleepSense"></h1>
+        <p id="sp-sub" aria-label="Melatonin &amp; Sleep Checker"></p>
+      </div>
+    </div>
+  </div>
+  <div class="sp-hint" aria-hidden="true">Ketuk untuk melewati</div>
+</div>
+<div class="page">
+  <header>
+    <div class="brand">
+      <div class="logo">☾</div>
+      <div><h1>SleepSense</h1><p class="subtitle">Melatonin & Sleep Checker</p></div>
+    </div>
+    <div class="tag">EDUCATIONAL SIMULATION</div>
+  </header>
+
+  <main class="dashboard">
+    <!-- KOLOM KIRI: indikator tubuh, indikator waktu, hasil tidur, KKM -->
+    <section class="left-column">
+      <div class="panel">
+        <h2 class="panel-title">Body Indicators</h2>
+        <div class="body-grid">
+          <div class="indicator square heart">
+            <div class="emoji">❤️</div><div class="name">Detak Jantung</div><div class="value" id="heart">-- bpm</div>
+          </div>
+          <div class="indicator square breath">
+            <div class="emoji">🌬️</div><div class="name">Laju Napas</div><div class="value" id="breath">-- x/menit</div>
+          </div>
+          <div class="indicator rect top pupil">
+            <div class="emoji">👁️</div><div class="name">Pupil Mata</div><div class="value" id="pupil">--</div>
+          </div>
+          <div class="indicator rect bottom muscle">
+            <div class="emoji">⚡</div><div class="name">Energi Otot</div><div class="value" id="muscle">--%</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title">Time Indicators</h2>
+        <div class="time-grid">
+          <div class="time-card">
+            <h3>Blue Light Exposure</h3>
+            <div class="time-value"><span id="blueValue">2</span> jam</div>
+            <div class="vertical-control">
+              <input class="vertical" id="blueSlider" type="range" min="0" max="12" step="1" value="2" aria-label="Durasi paparan cahaya biru">
+            </div>
+            <div class="time-scale">Geser untuk mengubah durasi</div>
+          </div>
+          <div class="time-card">
+            <h3>Sleep Duration</h3>
+            <div class="time-value"><span id="sleepValue">8</span> jam</div>
+            <div class="vertical-control">
+              <input class="vertical" id="sleepSlider" type="range" min="0" max="12" step="1" value="8" aria-label="Durasi tidur">
+            </div>
+            <div class="time-scale">Geser untuk mengubah durasi</div>
+          </div>
+        </div>
+      </div>
+        <p class="small-note" id="timeFact">Paparan blue light: -- jam | Waktu tidur: -- jam</p>
+
+      <div class="panel">
+        <h2 class="panel-title">Sleep Condition</h2>
+        <div class="results">
+          <div class="result-pill">
+            <div class="result-label">Kualitas Tidur</div>
+            <div class="result-number" id="quality">--%</div>
+          </div>
+          <div class="result-pill fatigue">
+            <div class="result-label">Kelelahan</div>
+            <div class="result-number" id="fatigue">--%</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- KOLOM KANAN: panel melatonin, efek tubuh, saran/tips -->
+    <section class="right-column">
+      <div class="panel melatonin-panel">
+        <div class="melatonin-top color: #ff0080;">
+          <div><h2 class="panel-title">Hormon Melatonin</h2><div class="level-caption">Pilih tingkat simulasi</div></div>
+          <div class="level-big" id="levelBig">20%</div>
+        </div>
+        <div class="level-options" role="group" aria-label="Pilih kadar melatonin">
+          <button class="level-btn active" data-level="20">20</button>
+          <button class="level-btn" data-level="40">40</button>
+          <button class="level-btn" data-level="60">60</button>
+          <button class="level-btn" data-level="80">80</button>
+          <button class="level-btn" data-level="100">100</button>
+        </div>
+        <div class="melatonin-track"><div class="melatonin-fill" id="melatoninFill"></div><div class="melatonin-marker" id="melatoninMarker"></div></div>
+        <p class="level-description" id="levelDescription">Deskripsi tingkat melatonin akan ditampilkan di sini.</p>
+      </div>
+
+      <div class="panel effects-tips">
+        <section class="content-section">
+          <h2>Efek pada Tubuh</h2>
+          <ul class="effects-list" id="effectsList">
+            <li>Efek tubuh 1 (isi berdasarkan hasil riset).</li>
+            <li>Efek tubuh 2 (isi berdasarkan hasil riset).</li>
+            <li>Efek tubuh 3 (isi berdasarkan hasil riset).</li>
+          </ul>
+        </section>
+        <div class="section-divider"></div>
+        <section class="content-section">
+          <h2>Saran / Tips</h2>
+          <ul class="tips-list" id="tipsList">
+            <li>Tips 1 (isi berdasarkan hasil riset).</li>
+            <li>Tips 2 (isi berdasarkan hasil riset).</li>
+            <li>Tips 3 (isi berdasarkan hasil riset).</li>
+          </ul>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer>Catatan: angka dan deskripsi merupakan data simulasi untuk keperluan edukasi, bukan hasil pengukuran hormon atau indikator medis dan bukan rekomendasi durasi tidur.</footer>
+</div>
+
+<script>
+// DATA SIMULASI MELATONIN
+const simulationData = {
+  20: {
+    heart: 75,
+    pupil: "4 mm",
+    breath: 16,
+    muscle: 70,
+    blue: 12,
+    sleep: 4,
+    quality: 70,
+    fatigue: 30,
+    description: "Melatonin 20% — tubuh berada dalam kondisi istirahat ringan hingga siap beraktivitas.",
+    effects: [
+      "Tubuh dalam mode istirahat ringan hingga siap beraktivitas.",
+      "Detak jantung (75 bpm) dan napas (16 kali/menit) berada pada rentang normal saat bangun atau santai.",
+      "Pupil lebih lebar (4 mm) untuk menangkap lebih banyak cahaya."
+    ],
+    tips: [
+      "Waktu: Pagi hingga sore hari.",
+      "Tetap terpapar cahaya alami agar produksi melatonin tetap rendah dan kesadaran terjaga.",
+      "Lakukan aktivitas fisik, olahraga, atau pekerjaan berat pada tingkat ini."
+    ],
+    fact: "Paparan blue light: 12 jam | Waktu tidur: 4 jam"
+  },
+
+  40: {
+    heart: 65,
+    pupil: "3 mm",
+    breath: 12,
+    muscle: 50,
+    blue: 9,
+    sleep: 6,
+    quality: 50,
+    fatigue: 50,
+    description: "Melatonin 40% — tubuh mulai menurunkan metabolisme dan memasuki fase rileks.",
+    effects: [
+      "Tubuh mulai menurunkan metabolisme dan memasuki fase rileks.",
+      "Detak jantung (65 bpm) dan pernapasan (12 kali/menit) melambat.",
+      "Energi otot berkurang menjadi 50%, tubuh terasa mulai agak santai atau lelah."
+    ],
+    tips: [
+      "Waktu: Sore menjelang malam.",
+      "Kurangi konsumsi kafein atau makanan berat.",
+      "Mulai selesaikan pekerjaan berat dan beralih ke aktivitas santai, seperti membaca atau mendengarkan musik lembut."
+    ],
+    fact: "Paparan blue light: 9 jam | Waktu tidur: 6 jam"
+  },
+
+  60: {
+    heart: 69,
+    pupil: "2,5 mm",
+    breath: 11,
+    muscle: 40,
+    blue: 6,
+    sleep: 8,
+    quality: 40,
+    fatigue: 60,
+    description: "Melatonin 60% — rasa kantuk mulai jelas terasa.",
+    effects: [
+      "Rasa kantuk mulai jelas terasa.",
+      "Detak jantung (69 bpm) dan napas (11 kali/menit) sesuai data indikator.",
+      "Konstriksi pupil (2,5 mm) dan penurunan energi otot (40%) menandakan respons terhadap ruang yang lebih gelap."
+    ],
+    tips: [
+      "Waktu: 1–2 jam sebelum tidur.",
+      "Redupkan lampu kamar dan hindari layar gadget atau blue light.",
+      "Hindari olahraga berat atau berpikir keras."
+    ],
+    fact: "Paparan blue light: 6 jam | Waktu tidur: 8 jam"
+  },
+
+  80: {
+    heart: 55,
+    pupil: "2 mm",
+    breath: 10,
+    muscle: 30,
+    blue: 3,
+    sleep: 9,
+    quality: 30,
+    fatigue: 70,
+    description: "Melatonin 80% — simulasi menggambarkan fase tidur ringan hingga sedang.",
+    effects: [
+      "Tubuh sudah masuk ke dalam fase tidur (light to moderate sleep).",
+      "Fungsi tubuh melambat: detak jantung 55 bpm dan napas 10 kali/menit.",
+      "Energi otot tersisa 30% (relaksasi otot dalam)."
+    ],
+    tips: [
+      "Waktu: Saat sudah di atas tempat tidur.",
+      "Pastikan suasana kamar tenang, sejuk, dan gelap.",
+      "Jangan menyalakan lampu tiba-tiba."
+    ],
+    fact: "Paparan blue light: 3 jam | Waktu tidur: 9 jam"
+  },
+
+  100: {
+    heart: 50,
+    pupil: "1,5 mm",
+    breath: 9,
+    muscle: 20,
+    blue: 0,
+    sleep: 10,
+    quality: 20,
+    fatigue: 80,
+    description: "Melatonin 100% — simulasi menggambarkan puncak fase tidur nyenyak.",
+    effects: [
+      "Puncak fase tidur nyenyak (deep sleep atau pemulihan).",
+      "Metabolisme digambarkan berada di titik terendah: detak jantung 50 bpm dan napas 9 kali/menit.",
+      "Pupil mengecil (1,5 mm) dan energi otot minimal (20%) menggambarkan kondisi tubuh yang rileks."
+    ],
+    tips: [
+      "Waktu: Tengah malam atau fase tidur nyenyak.",
+      "Pertahankan kualitas tidur tanpa gangguan; gunakan penutup mata atau earplug jika diperlukan.",
+      "Jika memungkinkan, gunakan alarm dengan suara bertahap."
+    ],
+    fact: "Paparan blue light: 0 jam | Waktu tidur: 10 jam"
+  }
+};
+
+let selectedLevel = 20;
+const $ = id => document.getElementById(id);
+
+function setList(id, items) {
+  const list = $(id);
+  list.innerHTML = "";
+  items.forEach(item => {
+    const li = document.createElement("li");
+    li.textContent = item;
+    list.appendChild(li);
+  });
+}
+
+function updateTimeFact() {
+  const blue = $("blueSlider").value;
+  const sleep = $("sleepSlider").value;
+  $("blueValue").textContent = blue;
+  $("sleepValue").textContent = sleep;
+  $("timeFact").textContent = `Paparan blue light: ${blue} jam | Waktu tidur: ${sleep} jam`;
+}
+
+function update() {
+  const d = simulationData[selectedLevel];
+  // WARNA PANEL BERDASARKAN PERSENTASE MELATONIN
+const melatoninColors = {
+  20: "linear-gradient(135deg, #00c6ff, #0072ff)",
+  40: "linear-gradient(135deg, #00d2a0, #00a8cc)",
+  60: "linear-gradient(135deg, #845ec2, #d65db1)",
+  80: "linear-gradient(135deg, #ff4d9d, #a855f7)",
+  100: "linear-gradient(135deg, #6a11cb, #ff0080)"
+};
+
+const panelMelatonin = document.querySelector(".melatonin-panel");
+
+if (panelMelatonin) {
+  panelMelatonin.style.setProperty(
+    "background",
+    melatoninColors[Number(selectedLevel)],
+    "important"
+  );
+}
+
+  // Persentase melatonin dan progress bar
+  $("levelBig").textContent = selectedLevel + "%";
+  $("melatoninFill").style.width = selectedLevel + "%";
+  $("melatoninMarker").style.left = selectedLevel + "%";
+
+  // Indikator tubuh
+  $("heart").textContent = d.heart + " bpm";
+  $("breath").textContent = d.breath + " kali/menit";
+  $("pupil").textContent = d.pupil;
+  $("muscle").textContent = d.muscle + "%";
+
+  // Kondisi tidur
+  $("quality").textContent = d.quality + "%";
+  $("fatigue").textContent = d.fatigue + "%";
+
+  // Durasi blue light dan tidur mengikuti tingkat melatonin
+  $("blueSlider").value = d.blue;
+  $("sleepSlider").value = d.sleep;
+  updateTimeFact();
+
+  // Deskripsi, efek tubuh, dan tips
+  $("levelDescription").textContent = d.description;
+  setList("effectsList", d.effects);
+  setList("tipsList", d.tips);
+
+  // Penanda tombol yang sedang dipilih
+  document.querySelectorAll(".level-btn").forEach(btn => {
+    const active = Number(btn.dataset.level) === selectedLevel;
+    btn.classList.toggle("active", active);
+    btn.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+}
+
+// Tombol pilihan kadar melatonin
+document.querySelectorAll(".level-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    selectedLevel = Number(btn.dataset.level);
+    update();
+  });
+});
+
+// Slider dapat digeser dan angka waktunya langsung diperbarui
+$("blueSlider").addEventListener("input", updateTimeFact);
+$("sleepSlider").addEventListener("input", updateTimeFact);
+
+// Tampilkan data awal saat halaman dibuka
+update();
+
+</script>
+
+<script>
+(function(){
+  var stage=document.getElementById('sp-stage');
+
+  /* Huruf judul: [tx, ty, rotasi, skalaX, skalaY] — beda tiap huruf */
+  var pola=[
+    ['0px','-46px','-25deg',1,1],     /* translasi dari atas */
+    ['0px','46px','0deg',1,-1],       /* refleksi sumbu X */
+    ['-40px','0px','0deg',-1,1],      /* refleksi sumbu Y */
+    ['0px','0px','-180deg',.2,.2],    /* rotasi + dilatasi */
+    ['40px','30px','30deg',1,1]       /* translasi diagonal + rotasi */
+  ];
+  var t=document.getElementById('sp-title');
+  'SleepSense'.split('').forEach(function(c,i){
+    var p=pola[i%pola.length],s=document.createElement('span');
+    s.className='sp-ch';s.setAttribute('aria-hidden','true');s.textContent=c;
+    s.style.cssText='--tx:'+p[0]+';--ty:'+p[1]+';--r:'+p[2]+';--sx:'+p[3]+';--sy:'+p[4]+';--d:'+(2.6+i*.08).toFixed(2)+'s';
+    t.appendChild(s);
+  });
+
+  /* Kata subjudul */
+  var kata=[
+    ['Melatonin',['-30px','0px','0deg',-1,1]],
+    ['&',['0px','0px','270deg',0,0]],
+    ['Sleep',['0px','26px','0deg',1,-1]],
+    ['Checker',['34px','0px','12deg',.4,.4]]
+  ];
+  var sb=document.getElementById('sp-sub');
+  kata.forEach(function(k,i){
+    var p=k[1],s=document.createElement('span');
+    s.className='sp-wd';s.setAttribute('aria-hidden','true');s.textContent=k[0];
+    s.style.cssText='--tx:'+p[0]+';--ty:'+p[1]+';--r:'+p[2]+';--sx:'+p[3]+';--sy:'+p[4]+';--d:'+(3.5+i*.14).toFixed(2)+'s';
+    sb.appendChild(s);
+  });
+
+  /* Bintang latar: muncul dengan dilatasi + rotasi dari arah berbeda */
+  var sky=document.getElementById('sp-sky'),seed=7;
+  function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
+  for(var i=0;i<22;i++){
+    var s=document.createElement('span'),sz=3+rnd()*9,spark=i%3===0;
+    s.className='sp-star sp-'+(spark?'spark':'dot');
+    if(spark)sz+=5;
+    s.style.cssText='left:'+(rnd()*96+1)+'%;top:'+(rnd()*96+1)+'%;width:'+sz+'px;height:'+sz+'px;'+
+      '--o:'+(.35+rnd()*.5).toFixed(2)+';--d:'+(rnd()*2.2).toFixed(2)+'s;'+
+      '--dx:'+((rnd()-.5)*160).toFixed(0)+'px;--dy:'+((rnd()-.5)*160).toFixed(0)+'px';
+    sky.appendChild(s);
+  }
+
+  [[12,14,2.0],[58,8,3.4],[30,60,4.4]].forEach(function(m){
+    var e=document.createElement('span');e.className='sp-shoot';
+    e.style.cssText='left:'+m[0]+'%;top:'+m[1]+'%;--d:'+m[2]+'s';sky.appendChild(e);
+  });
+
+  function play(){
+    stage.classList.remove('sp-play');sky.classList.remove('sp-play');
+    void stage.offsetWidth;
+    stage.classList.add('sp-play');sky.classList.add('sp-play');
+  }
+  play();
+  /* Transisi splash -> web */
+  var splash=document.getElementById('splash'),done=false,
+      reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function selesai(){
+    if(done)return;done=true;
+    document.body.classList.remove('waiting');   /* animasi web mulai bersamaan dengan splash memudar */
+    splash.classList.add('sp-out');
+    setTimeout(function(){splash.remove();window.scrollTo(0,0)},1200);
+  }
+  var t0=Date.now();
+  splash.addEventListener('click',function(){if(Date.now()-t0>800)selesai()});
+  document.addEventListener('keydown',function(){if(!done&&Date.now()-t0>800)selesai()});
+  setTimeout(selesai,reduce?1200:6200);
+})();
+</script>
+<script>
+/* Bintang & meteor latar halaman (sama gayanya dengan splashscreen) */
+(function(){
+  var sky=document.createElement('div');sky.id='bg-sky';sky.setAttribute('aria-hidden','true');
+  var seed=21;
+  function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
+  for(var i=0;i<45;i++){
+    var s=document.createElement('span'),sz=2+rnd()*8,spark=i%3===0;
+    s.className='bg-star bg-'+(spark?'spark':'dot');
+    if(spark)sz+=5;
+    s.style.cssText='left:'+(rnd()*98+1)+'%;top:'+(rnd()*98+1)+'%;width:'+sz+'px;height:'+sz+'px;'+
+      '--o:'+(.55+rnd()*.4).toFixed(2)+';--d:'+(rnd()*3).toFixed(2)+'s;--t:'+(2.2+rnd()*2.4).toFixed(2)+'s';
+    sky.appendChild(s);
+  }
+  /* meteor: muncul berulang dengan jeda berbeda-beda */
+  [[8,10,0,8],[55,6,2.5,10],[28,45,5,9],[75,35,7.5,11],[15,75,3.5,12]].forEach(function(m){
+    var e=document.createElement('span');e.className='bg-shoot';
+    e.style.cssText='left:'+m[0]+'%;top:'+m[1]+'%;--d:'+m[2]+'s;--t:'+m[3]+'s';
+    sky.appendChild(e);
+  });
+  document.body.appendChild(sky);
+})();
+</script>
+</body>
+</html>
